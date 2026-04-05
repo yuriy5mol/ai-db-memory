@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  bot-stateless:
+    build:
+      context: ./bot_stateless
+    container_name: bot_stateless
+    env_file:
+      - .env
+    environment:
+      # Переопределяем токен специально для этого контейнера
+      - TELEGRAM_TOKEN=${TELEGRAM_TOKEN_STATELESS}
+    restart: unless-stopped
+
+  bot-memory:
+    build:
+      context: ./bot_memory
+    container_name: bot_memory
+    env_file:
+      - .env
+    environment:
+      # Переопределяем токен специально для этого контейнера
+      - TELEGRAM_TOKEN=${TELEGRAM_TOKEN_MEMORY}
+      - MEMORY_LIMIT=10
+    volumes:
+      - ./bot_memory/data:/app/data
+    restart: unless-stopped
